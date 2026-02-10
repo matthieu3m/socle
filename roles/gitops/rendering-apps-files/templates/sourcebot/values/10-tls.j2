@@ -1,0 +1,16 @@
+{% if dsc.ingress.tls.type == "tlsSecret" %}
+ingress:
+  tls:
+    - hosts:
+        - {{ dsc.sourcebot.subDomain }}{{ dsc.global.rootDomain }}
+      secretName: {{ dsc.ingress.tls.tlsSecret.name }}
+{% elif dsc.ingress.tls.type != "none" %}
+ingress:
+  tls:
+    - hosts:
+        - {{ dsc.sourcebot.subDomain }}{{ dsc.global.rootDomain }}
+      secretName: {{ dsc.sourcebot.subDomain }}-tls
+{% else %}
+ingress:
+  tls: []
+{% endif %}

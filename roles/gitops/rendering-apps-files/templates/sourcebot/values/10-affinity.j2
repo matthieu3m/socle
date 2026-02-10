@@ -1,0 +1,4 @@
+nodeSelector: {{ dsc.sourcebot.values.nodeSelector | default({}) | to_nice_yaml(indent=2) | indent(0) }}
+tolerations: {{ dsc.sourcebot.values.tolerations | default([]) | to_nice_yaml(indent=2) | indent(0) }}
+affinity: {{ dsc.sourcebot.values.affinity | default({}) | to_nice_yaml(indent=2) | indent(0) }}
+priorityClassName: {{ dsc.sourcebot.values.priorityClassName | default('""') }}

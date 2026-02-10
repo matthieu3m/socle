@@ -196,6 +196,14 @@
                     retrieved_token_pass | length > 0
                     else ''
                   }}
+          - argocd_app: sourcebot
+            clusterName: ""
+            nameSpace: "sourcebot"
+            customNamespacePrefix: ""
+            syncWave: 50
+            vault_values:
+              auth:
+                gitlabToken: ""
           - argocd_app: console
             clusterName: ""
             nameSpace: "console"

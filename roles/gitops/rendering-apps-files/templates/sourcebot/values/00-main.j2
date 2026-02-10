@@ -1,0 +1,49 @@
+envFrom:
+  - secretRef:
+      name: sourcebot
+{% if dsc.proxy.enabled %}
+  - secretRef:
+      name: sourcebot-proxy
+{% endif %}
+
+config:
+  $schema: https://raw.githubusercontent.com/sourcebot-dev/sourcebot/main/schemas/v3/index.json
+
+  # Lles équipes on la main via dsc.sourcebot.values.config.*
+  connections:
+    gitlab:
+      type: gitlab
+      url: {{ dsc.sourcebot.values.config.connections.gitlab.url | default('""') }}
+      token:
+        env: GITLAB_TOKEN
+
+      # exemple simple : indexer des groupes (recommandé)
+      groups: {{ dsc.sourcebot.values.config.connections.gitlab.groups | default([]) | to_nice_yaml(indent=6) | indent(6) }}
+
+  # optionnel : reindex toutes les 24h par défaut
+  reindexIntervalMs: {{ dsc.sourcebot.values.config.reindexIntervalMs | default(86400000) }}
+
+persistence:
+  enabled: {{ dsc.sourcebot.values.persistence.enabled | default(true) }}
+  existingClaim: {{ dsc.sourcebot.values.persistence.existingClaim | default('""') }}
+  size: {{ dsc.sourcebot.values.persistence.size | default("10Gi") }}
+  storageClass: {{ dsc.sourcebot.values.persistence.storageClass | default('""') }}
+  accessModes: {{ dsc.sourcebot.values.persistence.accessModes | default(["ReadWriteOnce"]) | to_nice_yaml(indent=4) | indent(2) }}
+  annotations: {{ dsc.sourcebot.values.persistence.annotations | default({}) | to_nice_yaml(indent=4) | indent(2) }}
+
+postgresql:
+  deploy: {{ dsc.sourcebot.values.postgresql.deploy | default(true) }}
+
+redis:
+  deploy: {{ dsc.sourcebot.values.redis.deploy | default(true) }}
+
+ingress:
+  enabled: true
+  className: {{ dsc.ingress.className | default('""') }}
+  annotations:
+{{ dsc.ingress.annotations | default({}) | to_nice_yaml(indent=4) | indent(4) }}
+  hosts:
+    - host: {{ dsc.sourcebot.subDomain }}{{ dsc.global.rootDomain }}
+      paths:
+        - path: /
+          pathType: Prefix

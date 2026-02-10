@@ -199,6 +199,12 @@ spec:
     proxyCacheSize: 25Gi
     values:
       replicaCount: 1
+  sourcebot:
+    installEnabled: false
+    namespace: dso-sourcebot
+    subDomain: sourcebot
+    helmRepoUrl: https://sourcebot-dev.github.io/sourcebot-helm-chart
+    values: {}
   sonarqube:
     installEnabled: true
     namespace: dso-sonarqube

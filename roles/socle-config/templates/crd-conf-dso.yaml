@@ -1717,6 +1717,36 @@ spec:
                   required:
                     - installEnabled
                   type: object
+                sourcebot:
+                  description: Configuration for Sourcebot.
+                  properties:
+                    installEnabled:
+                      default: false
+                      description: Specifies whether we should install Sourcebot instance.
+                      type: boolean
+                    namespace:
+                      description: The namespace for Sourcebot.
+                      type: string
+                    subDomain:
+                      description: The subdomain for Sourcebot.
+                      type: string
+                    domain:
+                      description: The domain for Sourcebot.
+                      type: string
+                    helmRepoUrl:
+                      description: Sourcebot helm repository url.
+                      type: string
+                    chartVersion:
+                      description: Sourcebot helm chart version.
+                      type: string
+                    values:
+                      description: |
+                        You can add custom values for sourcebot, they will be merged with roles/gitops/rendering-apps-files/templates/sourcebot/values/
+                      type: object
+                      x-kubernetes-preserve-unknown-fields: true
+                  required:
+                    - installEnabled
+                  type: object
                 tests:
                   description: Configuration for Socle dashboards.
                   required:

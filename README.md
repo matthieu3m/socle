@@ -68,6 +68,8 @@ Les éléments déployés seront les suivants :
 | Prometheus Operator CRDs (optionnel) | <https://github.com/prometheus-operator/prometheus-operator/releases><br>Fichier `stripped-down-crds.yaml` disponible dans les Assets de chaque version. |
 | SonarQube Community Edition | <https://www.sonarsource.com/open-source-editions/sonarqube-community-edition> |
 | Sonatype Nexus Repository | <https://www.sonatype.com/products/sonatype-nexus-repository> |
+| Sourcebot (optionnel) | <https://github.com/sourcebot-dev/sourcebot> |
+
 
 Certains outils peuvent prendre un peu de temps pour s'installer. Ce sera le cas de Keycloak, Nexus, SonarQube et en particulier GitLab.
 
@@ -591,6 +593,7 @@ Les sections suivantes détaillent la façon de procéder au gel de version d'im
   - [Kyverno](#kyverno-1)
   - [Sonatype Nexus Repository](#sonatype-nexus-repository)
   - [SonarQube Community Edition](#sonarqube-community-edition)
+  - [Sourcebot](#sourcebot)
   - [Vault](#vault)
 
 #### Argo CD
@@ -822,6 +825,45 @@ sonarqube:
       edition: community
       tag: 10.8.1-{{ .Values.edition }}
 ```
+#### Sourcebot
+
+Le composant Sourcebot est installé via son chart Helm officiel.
+
+Sourcebot est un outil self‑hosted permettant d’indexer et de rechercher du code source à travers différentes forges Git (GitLab, GitHub, etc.).  
+Dans le socle, il est principalement utilisé pour faciliter la navigation, l’audit et la compréhension des dépôts applicatifs.
+
+Le chart Helm est déployé en mode GitOps via Argo CD, en s’appuyant sur la configuration définie dans la ressource `dsc`.
+
+Pour activer Sourcebot, il suffit de positionner les paramètres suivants dans votre configuration :
+
+```yaml
+sourcebot:
+  installEnabled: true
+  namespace: dso-sourcebot
+  subDomain: sourcebot
+  values:
+    config:
+      connections:
+        gitlab:
+          url: "https://gitlab.example.com"
+          groups:
+            - platform
+            - mon-equipe
+```
+
+Par défaut, Sourcebot déploie :
+- Un stockage persistant pour les index de recherche
+- Une base PostgreSQL
+- Une instance Redis
+
+Les valeurs personnalisées peuvent être surchargées via le champ :
+
+```yaml
+dsc.sourcebot.values
+```
+
+Pour plus d’informations sur les valeurs disponibles, consultez la documentation du chart Helm :  
+https://artifacthub.io/packages/helm/sourcebot-dev/sourcebot
 
 #### Vault
 
